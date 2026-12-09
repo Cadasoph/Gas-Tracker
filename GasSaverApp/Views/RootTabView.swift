@@ -13,8 +13,7 @@ struct RootTabView: View {
                             detail: "UC 7 Compare prices, UC 8 Price history, UC 9 Calculator")
                 .tabItem { Label("Compare", systemImage: "chart.bar") }
 
-            PlaceholderView(title: "Track",
-                            detail: "UC 11 Record a fill up, UC 12 Pump counter, UC 13 Spending, UC 14 Savings, UC 15 Budget")
+            TrackDemoView()
                 .tabItem { Label("Track", systemImage: "dollarsign.circle") }
 
             VehicleListView()                                   // UC 3
