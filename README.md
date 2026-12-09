@@ -1,6 +1,6 @@
-# FillUp Gas Finder
+# Gas Tracker
 
-A responsive gas station finder prototype with account/profile screens, vehicle details, station search, fuel and amenity filters, radius selection, favorites, reviews, trip destination search, and fill-up spending logs.
+GasTracker is an iOS application designed to help drivers locate nearby gas stations, compare fuel prices and estimated trip costs, navigate efficiently, and track fuel spending over time.
 
 # GasTracker iOS Prototype
 
