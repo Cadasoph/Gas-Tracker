@@ -1,11 +1,15 @@
-# FillUp Gas Finder
+# Gas Tracker
 
-A responsive gas station finder prototype with account/profile screens, vehicle details, station search, fuel and amenity filters, radius selection, favorites, reviews, trip destination search, and fill-up spending logs.
+GasTracker is an iOS application designed to help drivers locate nearby gas stations, compare fuel prices and estimated trip costs, navigate efficiently, and track fuel spending over time.
+
+# GasTracker iOS Prototype
+
+A native SwiftUI prototype inspired by the GasTracker presentation. It includes a MapKit station map with green, orange, and red fuel price markers, a fuel selector and sorted station list, station details, favorites, a simulated route state, fill-up history, and an editable vehicle form.
 
 ## Run it
 
-Open `index.html` in a browser, or enable GitHub Pages for this repository from **Settings → Pages** and choose the `main` branch with the `/ (root)` folder.
+1. Open `GasTracker.xcodeproj` in Xcode on a Mac.
+2. Select an iPhone simulator (iOS 17 or later).
+3. Press Run. No API keys or third-party packages are needed.
 
-## Prototype notes
-
-Station names, ratings, and prices are sample data. Account information, preferences, saved stations, reviews, and spending history are stored in the current browser using local storage. Real account authentication, cloud sync, live prices, and map/geocoding services are not connected.
+The station prices, locations, route banner, and fill-up history are sample prototype data. The map uses Apple MapKit. Connect a live fuel-price provider and routing service before using it for real trips. The current route action demonstrates the navigation state but does not provide turn-by-turn directions.
