@@ -1,4 +1,4 @@
-# Gas Tracker V1.3
+# Gas Tracker V1.3.1
 
 Gas Tracker is a SwiftUI iOS app for comparing nearby fuel prices and managing vehicle information. This version includes Supabase email/password account creation and sign-in, plus the UC3 vehicle profile flow.
 
