@@ -3,6 +3,7 @@ import SwiftData
 import GasSaverCore
 
 /// UC 3 Add or update a vehicle. Pass `vehicle: nil` to add, or a vehicle to edit.
+/// Styled to match the prototype's dark theme.
 struct VehicleFormView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -35,6 +36,8 @@ struct VehicleFormView: View {
                     }
                     errorText(.year)
                 }
+                .listRowBackground(Style.card)
+
                 Section("Fuel") {
                     Picker("Fuel type", selection: $fuelType) {
                         ForEach(FuelType.allCases) { Text($0.label).tag($0) }
@@ -47,10 +50,15 @@ struct VehicleFormView: View {
                         .keyboardType(.decimalPad)
                     errorText(.mpg)
                 }
+                .listRowBackground(Style.card)
+
                 Section {
                     Toggle("Set as active vehicle", isOn: $makeActive)
                 }
+                .listRowBackground(Style.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Style.bg)
             .navigationTitle(vehicle == nil ? "Add Vehicle" : "Edit Vehicle")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -64,6 +72,8 @@ struct VehicleFormView: View {
             }
             .onAppear(perform: load)
         }
+        .tint(Style.green)
+        .preferredColorScheme(.dark)
     }
 
     @ViewBuilder

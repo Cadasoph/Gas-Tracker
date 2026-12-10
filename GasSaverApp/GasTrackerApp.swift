@@ -2,11 +2,16 @@
 
 import SwiftUI
 import MapKit
+import SwiftData
 
 @main
 struct GasTrackerApp: App {
     @StateObject private var app = GasAppState()
-    var body: some Scene { WindowGroup { MainView().environmentObject(app).preferredColorScheme(.dark) } }
+    @State private var session = SessionStore()
+    var body: some Scene {
+        WindowGroup { MainView().environmentObject(app).environment(session).preferredColorScheme(.dark) }
+            .modelContainer(for: Vehicle.self)
+    }
 }
 
 enum Fuel: String, CaseIterable, Identifiable { case regular = "Regular", premium = "Premium", diesel = "Diesel"; var id: String { rawValue } }
@@ -52,7 +57,7 @@ struct MainView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Style.bg.ignoresSafeArea()
-            Group { switch app.tab { case .explore: ExploreView(); case .saved: SavedView(); case .history: HistoryView(); case .vehicle: VehicleView() } }
+            Group { switch app.tab { case .explore: ExploreView(); case .saved: SavedView(); case .history: HistoryView(); case .vehicle: VehicleTabView() } }
             HStack(spacing: 0) {
                 ForEach(Tab.allCases) { tab in Button { withAnimation(.snappy) { app.tab = tab } } label: {
                     VStack(spacing: 5) { Image(systemName: tab.icon).font(.system(size: 18, weight: .semibold)); Text(tab.rawValue).font(.system(size: 10, weight: .medium)) }
