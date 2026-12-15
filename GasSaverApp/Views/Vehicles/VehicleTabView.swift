@@ -8,6 +8,7 @@ import GasSaverCore
 struct VehicleTabView: View {
     @Environment(SessionStore.self) private var session
     @Query(sort: \Vehicle.createdAt) private var allVehicles: [Vehicle]
+    @Environment(\.modelContext) private var context
 
     @State private var showingAdd = false
     @State private var editing: Vehicle?
@@ -72,8 +73,15 @@ struct VehicleTabView: View {
         .sheet(isPresented: $showingAdd) {
             VehicleFormView(userId: session.userId, vehicle: nil)
         }
-        .sheet(item: $editing) { vehicle in
+                .sheet(item: $editing) { vehicle in
             VehicleFormView(userId: session.userId, vehicle: vehicle)
+        }
+        .task(id: session.userId) {
+            guard !session.userId.isEmpty else { return }
+            try? await VehicleService(context: context, userId: session.userId).refresh()
+        }
+        .refreshable {
+            try? await VehicleService(context: context, userId: session.userId).refresh()
         }
     }
 

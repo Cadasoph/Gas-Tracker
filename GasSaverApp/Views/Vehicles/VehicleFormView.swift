@@ -3,7 +3,7 @@ import SwiftData
 import GasSaverCore
 
 /// UC 3 Add or update a vehicle. Pass `vehicle: nil` to add, or a vehicle to edit.
-/// Styled to match the prototype's dark theme.
+/// Styled to match the prototype's dark theme. Saves to Supabase, then the local copy.
 struct VehicleFormView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -19,6 +19,7 @@ struct VehicleFormView: View {
     @State private var mpgText = ""
     @State private var makeActive = false
     @State private var errors: [VehicleField: String] = [:]
+    @State private var isSaving = false
     @State private var saveFailed = false
 
     var body: some View {
@@ -63,12 +64,18 @@ struct VehicleFormView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save", action: save) }
+                ToolbarItem(placement: .confirmationAction) {
+                    if isSaving {
+                        ProgressView()
+                    } else {
+                        Button("Save", action: save)
+                    }
+                }
             }
             .alert("Couldn't save", isPresented: $saveFailed) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Your previous vehicle information was not changed.")
+                Text("Check your connection and try again. Your previous vehicle information was not changed.")
             }
             .onAppear(perform: load)
         }
@@ -99,13 +106,18 @@ struct VehicleFormView: View {
                                  fuelType: fuelType,
                                  tankSize: Double(tankText), mpg: Double(mpgText),
                                  makeActive: makeActive)
-        do {
-            try VehicleService(context: context, userId: userId).save(input, editing: vehicle)
-            dismiss()
-        } catch VehicleError.invalid(let found) {
-            errors = found                      // UC 3 extension 2a
-        } catch {
-            saveFailed = true
+        isSaving = true
+        Task {
+            defer { isSaving = false }
+            do {
+                try await VehicleService(context: context, userId: userId)
+                    .save(input, editing: vehicle)
+                dismiss()
+            } catch VehicleError.invalid(let found) {
+                errors = found                      // UC 3 extension 2a
+            } catch {
+                saveFailed = true
+            }
         }
     }
 }
