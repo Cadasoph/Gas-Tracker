@@ -1,4 +1,4 @@
-# GasTracker iOS
+# GasTracker 1.3.2
 
 GasTracker is a SwiftUI iPhone app for comparing nearby fuel prices, viewing station details, saving stations, tracking fill-ups, and managing vehicles. The app targets iOS 17+ and uses Supabase email/password authentication.
 
