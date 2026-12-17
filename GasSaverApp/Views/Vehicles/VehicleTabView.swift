@@ -7,11 +7,13 @@ import GasSaverCore
 /// VehicleFormView. Uses the prototype's Style, Header, Spec, and Empty views.
 struct VehicleTabView: View {
     @Environment(SessionStore.self) private var session
+    @Environment(\.modelContext) private var context
     @Query(sort: \Vehicle.createdAt) private var allVehicles: [Vehicle]
 
     @State private var showingAdd = false
     @State private var editing: Vehicle?
     @State private var signOutError: String?
+    @State private var databaseError: String?
 
     private var vehicles: [Vehicle] {
         allVehicles.filter { $0.userId == session.userId }
@@ -48,6 +50,9 @@ struct VehicleTabView: View {
                 if let signOutError {
                     Text(signOutError).font(.footnote).foregroundStyle(.red)
                 }
+                if let databaseError {
+                    Text(databaseError).font(.footnote).foregroundStyle(.orange)
+                }
                 Button(role: .destructive) {
                     Task {
                         do { try await session.signOut() }
@@ -75,18 +80,24 @@ struct VehicleTabView: View {
         .sheet(item: $editing) { vehicle in
             VehicleFormView(userId: session.userId, vehicle: vehicle)
         }
+        .task(id: session.userId) {
+            guard !session.userId.isEmpty else { return }
+            do {
+                try await VehicleService(context: context, userId: session.userId)
+                    .refreshFromSupabase()
+                databaseError = nil
+            } catch {
+                databaseError = "Couldn't sync vehicles with Supabase: \(error.localizedDescription)"
+            }
+        }
     }
 
     private func activeCard(_ v: Vehicle) -> some View {
         VStack(alignment: .leading, spacing: 15) {
-            HStack {
-                Spacer()
-                Image(systemName: "car.side.fill")
-                    .font(.system(size: 76))
-                    .foregroundStyle(Style.green.opacity(0.85))
-                Spacer()
-            }
-            .padding(.vertical, 6)
+            VehicleArtwork(photoData: v.photoData, vehicleClass: v.vehicleClass)
+                .frame(maxWidth: .infinity)
+                .frame(height: 136)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(v.displayName).font(.title3.bold())

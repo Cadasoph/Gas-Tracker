@@ -14,12 +14,16 @@ final class Vehicle {
     var fuelType: FuelType
     var tankSizeGallons: Double
     var mpg: Double
+    var photoData: Data?
+    var vehicleClass: String?
+    var epaVehicleId: String?
     var isActive: Bool
     var createdAt: Date
     var updatedAt: Date
 
     init(userId: String, make: String, model: String, year: Int,
-         fuelType: FuelType, tankSizeGallons: Double, mpg: Double, isActive: Bool) {
+         fuelType: FuelType, tankSizeGallons: Double, mpg: Double, isActive: Bool,
+         photoData: Data? = nil, vehicleClass: String? = nil, epaVehicleId: String? = nil) {
         self.vehicleId = UUID()
         self.userId = userId
         self.make = make
@@ -28,6 +32,9 @@ final class Vehicle {
         self.fuelType = fuelType
         self.tankSizeGallons = tankSizeGallons
         self.mpg = mpg
+        self.photoData = photoData
+        self.vehicleClass = vehicleClass
+        self.epaVehicleId = epaVehicleId
         self.isActive = isActive
         self.createdAt = .now
         self.updatedAt = .now

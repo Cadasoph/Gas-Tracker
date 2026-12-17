@@ -1,6 +1,6 @@
 # Gas Saver (iOS)
 
-Gas Saver is a SwiftUI and SwiftData iOS app (iOS 17+) with Supabase email/password sign-in and account creation. The signed-in Supabase user ID scopes the locally stored vehicle records.
+Gas Saver is a SwiftUI and SwiftData iOS app (iOS 17+) with Supabase email/password sign-in and account creation. Vehicle details are saved to the signed-in user's Supabase row and refreshed into a local SwiftData cache; vehicle photos remain local.
 
 ## Layout
 
@@ -27,6 +27,16 @@ project.yml          XcodeGen spec that generates the Xcode project
 4. Let Xcode resolve the Supabase Swift package. Create an account in the app; if email confirmation is enabled, confirm the email from your inbox, return to the app, and then sign in.
 
 The app is configured with the project's Supabase URL and publishable key. Never replace that key with a secret or service-role key.
+
+## Add or update a vehicle
+
+- Model year, make, and common model names are selected from built-in dropdown lists. Choose **Other** to type a make or model that is not listed.
+- Enter the vehicle's fuel type, tank capacity, and combined MPG in the form.
+- Add a car photo with the iOS photo picker, or keep the default vehicle illustration. The photo is stored locally with the vehicle in SwiftData and is not uploaded to Supabase.
+
+Run `supabase/vehicles.sql` in the Supabase SQL Editor to create or upgrade the `public.vehicles` table and enable owner-only row-level security. This adds `vehicle_id` to an existing table when needed. Supabase stores the user's selected vehicle profile; photos remain on the device.
+
+The sign-in screen appears when there is no saved Supabase session. After you sign in, the app restores that session on later launches; use **Sign Out** in the Vehicle tab to return to the sign-in screen.
 
 ## Working without a Mac
 

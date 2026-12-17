@@ -1,61 +1,25 @@
-# Gas Tracker V1.3.1
+# GasTracker iOS
 
-Gas Tracker is a SwiftUI iOS app for comparing nearby fuel prices and managing vehicle information. This version includes Supabase email/password account creation and sign-in, plus the UC3 vehicle profile flow.
+GasTracker is a SwiftUI iPhone app for comparing nearby fuel prices, viewing station details, saving stations, tracking fill-ups, and managing vehicles. The app targets iOS 17+ and uses Supabase email/password authentication.
 
-## Requirements
+## Run in Xcode
 
-- A Mac with Xcode installed
-- An iPhone simulator runtime (iOS 17 or later)
-- XcodeGen
-- Internet access so Xcode can download the Supabase Swift package
+1. On a Mac, open `GasSaver.xcodeproj`.
+2. Choose the `GasSaver` scheme and an iOS 17+ simulator.
+3. Let Xcode resolve the Supabase Swift package, then press **Run**.
+4. For a physical iPhone, select your development team in **Signing & Capabilities**.
 
-## Generate and open the Xcode project
+To regenerate the Xcode project after editing `project.yml`, install XcodeGen (`brew install xcodegen`) and run `xcodegen generate` from this folder.
 
-The repository keeps `project.yml` as the Xcode project specification. The generated `GasSaver.xcodeproj` is intentionally excluded from Git.
+## Add or update a vehicle
 
-1. Extract the project ZIP, or clone this repository.
-2. Open Terminal in the project root—the folder containing `project.yml`.
-3. Install XcodeGen if needed, then generate the project:
+The vehicle form uses built-in dropdown lists for model year, make, and common models. Choose **Other** to type a make or model not on the lists. Enter fuel type, tank size, and MPG below; those values are not automatically filled in.
 
-   ```sh
-   brew install xcodegen
-   xcodegen generate
-   ```
+Choose a photo from the iOS photo library or keep the default vehicle illustration. A selected photo is stored locally with the vehicle in SwiftData and is not uploaded to Supabase.
 
-4. Open the generated project:
+Vehicle details are written to the signed-in user's `public.vehicles` row in Supabase when you save, and the Vehicle tab refreshes those records from Supabase when you sign in. Run [`supabase/vehicles.sql`](supabase/vehicles.sql) in **Supabase Dashboard → SQL Editor** to create or upgrade the table and set its per-user RLS policies. The app keeps a local SwiftData cache; selected photos remain on the device and are not uploaded.
 
-   ```sh
-   open GasSaver.xcodeproj
-   ```
 
-5. In Xcode, select the **GasSaver** scheme and an iPhone simulator running iOS 17 or later.
-6. Let Xcode resolve the Swift packages, then press **Cmd+R** to build and launch the app.
+## Prototype data
 
-## Create an account or sign in
-
-The first screen offers **Sign In** and **Create Account**. Use an email address and password to create a user or sign in to an existing account. The app restores a valid Supabase session when it launches. To sign out, open the **Vehicle** tab and tap **Sign Out**.
-
-If email confirmation is enabled for the Supabase project's Email provider, create the account, confirm the message in your inbox, return to Gas Tracker, and then sign in. New accounts appear in the Supabase dashboard under **Authentication → Users**.
-
-## What is connected
-
-- **Supabase Auth:** email/password account creation, sign-in, session restoration, and sign-out.
-- **Vehicle profiles:** SwiftData storage on the device, filtered by the signed-in Supabase user ID. Vehicle records are not synced to Supabase or other devices.
-- **Fuel map and trip information:** prototype/sample data. Live fuel-price feeds and turn-by-turn routing are not connected.
-
-The app uses the Supabase **publishable** key in its client configuration. Never put a Supabase secret or `service_role` key in an iOS app or commit one to GitHub. If you later add remote user data, enable and verify Row Level Security policies for the relevant tables.
-
-## Project layout
-
-- `GasSaverApp/` — SwiftUI screens, Supabase session, and SwiftData vehicle feature
-- `GasSaverCore/` — reusable fuel calculations and vehicle validation
-- `project.yml` — XcodeGen specification for `GasSaver.xcodeproj`
-- `Info.plist` — app settings and location permission text
-
-## Troubleshooting
-
-- **`xcodegen: command not found`:** run `brew install xcodegen`.
-- **Xcode project file is missing:** run `xcodegen generate` from the directory containing `project.yml`.
-- **The simulator only shows its Home Screen:** in Xcode, select the **GasSaver** scheme and simulator, then press **Cmd+R**.
-- **Package resolution fails:** check your internet connection, then choose **File → Packages → Resolve Package Versions** in Xcode.
-- **Sign-up asks you to confirm your email:** that is expected when email confirmation is enabled in Supabase.
+Station locations, prices, route state, and some spending/history content are sample data. Live station prices and turn-by-turn routing require separate data providers.
